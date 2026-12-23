@@ -33,3 +33,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
   No `layout`/`layoutId` (needs the domMax bundle). `prefers-reduced-motion` is respected everywhere.
 - Landing sections are components under `src/blocks/` that take content as props; CMS blocks feed
   the same components.
+
+<!-- dolphin:start -->
+## Project status (Dolphin)
+
+`.dolphin.yml` is the project status file. When you finish work that completes, adds,
+blocks or changes a task, milestone, decision or risk, update it before you report back.
+Follow `.agents/skills/dolphin/SKILL.md` for the format. Never put secrets in it.
+<!-- dolphin:end -->
