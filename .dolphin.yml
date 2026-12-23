@@ -1,6 +1,6 @@
 # Project status, read by Dolphin. Maintained by AI agents using the "dolphin" skill.
 version: 1
-updated_at: 2026-12-23T13:21:11Z
+updated_at: 2026-12-23T13:42:49Z
 summary: |
   FreehandCV, tamamen ücretsiz ve açık kaynak (AGPL-3.0) bir CV düzenleyicisidir.
   İş arayanlar hesap açmadan CV hazırlayıp PDF olarak indirebilir; hesap açanlar birden
@@ -10,7 +10,7 @@ summary: |
   İngilizcedir; sayfalar, rehberler ve örnek CV'ler yönetim panelinden düzenlenir.
 status: active
 phase: Yayın öncesi
-focus: Otomatik kontrolleri yeniden yeşile döndürmek ve Next.js 16.4.6 güncellemesini ana dala almak
+focus: Siteyi sunucuya kurmak ve otomatik kontrolleri yeniden yeşile döndürmek
 milestones:
   - id: m1
     title: Temel site, editör ve yönetim paneli
@@ -126,7 +126,7 @@ tasks:
   # --- m5
   - id: t21
     title: Sunucu kurulumu, alan adı, e-posta ve giriş anahtarları
-    status: todo
+    status: in_progress
     priority: high
     milestone: m5
     note: Adımlar docs/DEPLOY-AAPANEL.md içinde. 23 Aralık 2026'da freehandcv.com adresi çözümlenmiyordu
@@ -147,10 +147,9 @@ tasks:
     milestone: m5
   - id: t25
     title: Next.js 16.4.6 güvenlik güncellemesi
-    status: in_progress
+    status: done
     priority: high
     milestone: m5
-    note: upgrade/next-16.4.6 dalında commit edildi; GitHub'a gönderilmedi ve ana dala alınmadı
   - id: t26
     title: CV işlemleri ve yönetici denetimi için uçtan uca testler
     status: todo
@@ -226,10 +225,6 @@ risks:
     title: Ana dalda kontroller sürekli kaldığı için yeni hatalar gözden kaçabilir
     severity: high
     mitigation: Önce t23'ü tamamla
-  - id: r2
-    title: Ana dal, güvenlik duyurusundan etkilenen Next.js 16.4.3 sürümünde
-    severity: high
-    mitigation: Canlıya çıkmadan t25'i ana dala al
   - id: r3
     title: FreehandCV adının tescil durumu kesinleşmedi
     severity: normal

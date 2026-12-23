@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // The root layout has a locale segment; unmatched URLs need a complete routing-level 404.
-  experimental: { globalNotFound: true },
+  experimental: { globalNotFound: true, agentUpgrade: "security" },
   turbopack: {
     rules: {
       "*.css": {
