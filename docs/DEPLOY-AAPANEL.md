@@ -60,7 +60,7 @@ RESEND_API_KEY=
 EMAIL_FROM=FreehandCV <no-reply@freehandcv.com>
 MEDIA_DIR=/www/wwwroot/freehandcv-media
 PORT=3000
-HOSTNAME=127.0.0.1
+HOSTNAME=localhost             # 127.0.0.1 yazma: Türkçe adresler 500 verir
 NODE_ENV=production
 ```
 
@@ -68,25 +68,18 @@ NODE_ENV=production
 
 ## 3. Derleme ve yayın
 
-İlk kurulumda depoyu `/www/wwwroot/freehandcv` klasörüne klonla, sonra her dağıtımda:
+İlk kurulumda depoyu `/www/wwwroot/freehandcv` klasörüne klonla ve `.env` dosyasını hazırla. Sonra her
+dağıtımda (root olarak):
 
 ```bash
 cd /www/wwwroot/freehandcv
-git pull
-bun install --frozen-lockfile
-bun run build
-bun run build:migrate
-
-# standalone çıktısı statik dosyaları içermez; yanına kopyalanır
-cp -r public .next/standalone/
-cp -r .next/static .next/standalone/.next/
-cp -r drizzle .next/standalone/
-cp .next/migrate.mjs .next/standalone/
-cp .env .next/standalone/
-
-# Bekleyen veritabanı değişikliklerini uygula, sonra uygulamayı yeniden başlat
-cd .next/standalone && node --env-file=.env migrate.mjs && pm2 restart freehandcv
+npm run deploy
 ```
+
+Bu komut yeni kodu çeker, paketleri Bun ile kurar, derler ve bekleyen veritabanı değişikliklerini uygular.
+Bitince uygulamayı aaPanel'den (ya da `pm2 restart freehandcv` ile) yeniden başlat. Yalnızca derlemek için
+`npm run build` yeterlidir; statik dosyaları ve gereken diğer parçaları `.next/standalone` içine kendisi koyar.
+Paketleri `npm install` ile kurma: proje `bun.lock` kullanır.
 
 ### PM2'de uygulamayı tanımla (ilk kez)
 
@@ -101,7 +94,7 @@ Ya da terminalden:
 
 ```bash
 cd /www/wwwroot/freehandcv/.next/standalone
-pm2 start server.js --name freehandcv --node-args="--env-file=.env"
+pm2 start server.js --name freehandcv --node-args="--dns-result-order=ipv4first --env-file=.env"
 pm2 save
 ```
 

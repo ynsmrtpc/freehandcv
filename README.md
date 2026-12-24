@@ -25,6 +25,7 @@ bun run dev
 | Command | Purpose |
 |---|---|
 | `bun run dev` / `bun run build` | Dev server / production build |
+| `npm run deploy` | On the server: pulls, installs, builds and applies migrations; restart the app afterwards |
 | `bun run typecheck`, `bun run lint` | Type and lint checks |
 | `bun run db:generate` | Generates a SQL migration from schema changes (`drizzle/`) |
 | `bun run db:migrate` | Applies migrations |

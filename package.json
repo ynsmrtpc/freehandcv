@@ -5,7 +5,8 @@
   "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "node scripts/prepare-extensions.mjs && node scripts/prepare-assets.mjs && next dev",
-    "build": "node scripts/prepare-extensions.mjs && node scripts/prepare-assets.mjs && next build",
+    "build": "node scripts/prepare-extensions.mjs && node scripts/prepare-assets.mjs && next build && node scripts/finish-build.mjs",
+    "deploy": "git -c safe.directory=* pull --ff-only && bun install --frozen-lockfile && npm run build && node --env-file=.env .next/standalone/migrate.mjs",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "node scripts/prepare-extensions.mjs && next typegen && tsc --noEmit",
